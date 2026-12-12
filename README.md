@@ -1,3 +1,4 @@
-update-readme
 # Tugas-Pemrograman-Web-Kelompok-3
-main
+Anggota:
+Nama : M. Irfan Zidni
+NIM  : 10224038
