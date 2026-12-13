@@ -77,3 +77,31 @@ document.querySelectorAll(".tab").forEach(btn => {
     renderMenus(btn.dataset.category);
   });
 });
+function updateCartUI() {
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+  document.getElementById("cartCount").textContent = totalQty;
+  document.getElementById("cartLabel").textContent = `${totalQty} Menu di Keranjang`;
+  document.getElementById("cartTotal").textContent = formatRupiah(totalPrice);
+}
+
+function addToCart(id) {
+  const menu = menus.find(m => m.id === id);
+  const existing = cart.find(c => c.id === id);
+
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ id: menu.id, name: menu.name, price: menu.price, qty: 1 });
+  }
+  updateCartUI();
+}
+
+function checkoutOrder() {
+  const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  alert(`Pesanan Meja #04 berhasil dibuat!\nTotal Bayar: ${formatRupiah(totalPrice)}\nStatus: Menunggu Validasi Kasir`);
+}
+
+renderMenus();
+updateCartUI();
