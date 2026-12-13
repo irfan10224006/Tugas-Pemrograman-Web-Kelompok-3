@@ -23,3 +23,29 @@
         <span class="est-time">Est. Saji 8–12 Menit</span>
       </div>
     </header>
+    <nav class="category-tabs" id="categoryTabs">
+      <button class="tab active" data-category="all">Semua <span class="count">28</span></button>
+      <button class="tab" data-category="espresso">Espresso Based <span class="count">8</span></button>
+      <button class="tab" data-category="manual">Manual Brew</button>
+    </nav>
+
+    <main class="menu-list" id="menuList"></main>
+
+    <footer class="cart-bar" id="cartBar">
+      <div class="cart-info">
+        <div class="cart-icon-wrap">
+          🛍️
+          <span class="cart-badge" id="cartCount">2</span>
+        </div>
+        <div>
+          <p class="cart-label" id="cartLabel">2 Menu di Keranjang</p>
+          <p class="cart-total" id="cartTotal">Rp 56.000</p>
+        </div>
+      </div>
+      <button class="btn-checkout" onclick="checkoutOrder()">Checkout →</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
